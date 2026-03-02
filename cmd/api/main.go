@@ -8,7 +8,6 @@ import (
 	"klar-api/internal/usecase"
 	"klar-api/pkg/logger"
 	"os"
-
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 	swaggerFiles "github.com/swaggo/files"
