@@ -1,0 +1,365 @@
+basePath: /klar-api
+definitions:
+  klar-api_internal_domain.ClickUpAssignRequest:
+    properties:
+      user_id:
+        example: 12345
+        type: integer
+    type: object
+  klar-api_internal_domain.ClickUpCommentRequest:
+    properties:
+      comment:
+        example: This is a comment
+        type: string
+    type: object
+  klar-api_internal_domain.ClickUpTask:
+    properties:
+      description:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+  klar-api_internal_domain.DailySummary:
+    properties:
+      new_customers:
+        type: integer
+      revenue:
+        type: number
+      transactions:
+        type: integer
+    type: object
+  klar-api_internal_domain.DateRangeMetrics:
+    properties:
+      end_date:
+        type: string
+      start_date:
+        type: string
+      total_revenue:
+        type: number
+    type: object
+  klar-api_internal_domain.EmployeePerformance:
+    properties:
+      employee_name:
+        type: string
+      sales:
+        type: number
+      transactions:
+        type: integer
+    type: object
+  klar-api_internal_domain.ProductMetric:
+    properties:
+      name:
+        type: string
+      quantity:
+        type: integer
+    type: object
+  klar-api_internal_domain.StoreInfo:
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: API Integrator for Loyverse and ClickUp data and task management.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Klar API Integrator
+  version: "1.0"
+paths:
+  /api/v1/clickup/tasks:
+    post:
+      consumes:
+      - application/json
+      description: Insert a new task into a specific ClickUp list
+      parameters:
+      - description: List ID
+        in: query
+        name: list_id
+        required: true
+        type: string
+      - description: Task content
+        in: body
+        name: task
+        required: true
+        schema:
+          $ref: '#/definitions/klar-api_internal_domain.ClickUpTask'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/klar-api_internal_domain.ClickUpTask'
+      summary: Create a new ClickUp task
+      tags:
+      - ClickUp
+  /api/v1/clickup/tasks/{task_id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch all info for a single ClickUp task
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/klar-api_internal_domain.ClickUpTask'
+      summary: Get ClickUp task details
+      tags:
+      - ClickUp
+    put:
+      consumes:
+      - application/json
+      description: Modify task details in ClickUp
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      - description: Updated content
+        in: body
+        name: task
+        required: true
+        schema:
+          $ref: '#/definitions/klar-api_internal_domain.ClickUpTask'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update an existing ClickUp task
+      tags:
+      - ClickUp
+  /api/v1/clickup/tasks/{task_id}/assign:
+    post:
+      consumes:
+      - application/json
+      description: Set an assignee for a specific ClickUp task
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      - description: Assignee payload
+        in: body
+        name: assignee
+        required: true
+        schema:
+          $ref: '#/definitions/klar-api_internal_domain.ClickUpAssignRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Assign user to ClickUp task
+      tags:
+      - ClickUp
+  /api/v1/clickup/tasks/{task_id}/comment:
+    post:
+      consumes:
+      - application/json
+      description: Post a new comment text to a specific task
+      parameters:
+      - description: Task ID
+        in: path
+        name: task_id
+        required: true
+        type: string
+      - description: Comment payload
+        in: body
+        name: comment
+        required: true
+        schema:
+          $ref: '#/definitions/klar-api_internal_domain.ClickUpCommentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Add a comment to ClickUp task
+      tags:
+      - ClickUp
+  /api/v1/loyverse/employee-performance:
+    get:
+      consumes:
+      - application/json
+      description: Fetch sales and transaction counts per employee for a specific
+        store and date
+      parameters:
+      - description: Store ID
+        in: query
+        name: store_id
+        required: true
+        type: string
+      - description: Date (YYYY-MM-DD)
+        in: query
+        name: date
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/klar-api_internal_domain.EmployeePerformance'
+            type: array
+      summary: Get employee performance metrics
+      tags:
+      - Loyverse
+  /api/v1/loyverse/metrics:
+    get:
+      consumes:
+      - application/json
+      description: Fetch revenue and other metrics between two dates
+      parameters:
+      - description: Store ID
+        in: query
+        name: store_id
+        required: true
+        type: string
+      - description: Start Date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        required: true
+        type: string
+      - description: End Date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/klar-api_internal_domain.DateRangeMetrics'
+      summary: Get aggregated metrics for a date range
+      tags:
+      - Loyverse
+  /api/v1/loyverse/store/{store_id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch detailed information about a store by its ID
+      parameters:
+      - description: Store ID
+        in: path
+        name: store_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/klar-api_internal_domain.StoreInfo'
+      summary: Get store metadata
+      tags:
+      - Loyverse
+  /api/v1/loyverse/summary:
+    get:
+      consumes:
+      - application/json
+      description: Fetch revenue, transactions, and new customers for a specific store
+        and date
+      parameters:
+      - description: Store ID
+        in: query
+        name: store_id
+        required: true
+        type: string
+      - description: Date (YYYY-MM-DD)
+        in: query
+        name: date
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/klar-api_internal_domain.DailySummary'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get daily summary
+      tags:
+      - Loyverse
+  /api/v1/loyverse/top-products:
+    get:
+      consumes:
+      - application/json
+      description: Fetch top selling products for a specific store and date
+      parameters:
+      - description: Store ID
+        in: query
+        name: store_id
+        required: true
+        type: string
+      - description: Date (YYYY-MM-DD)
+        in: query
+        name: date
+        required: true
+        type: string
+      - description: Limit (default 5)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/klar-api_internal_domain.ProductMetric'
+            type: array
+      summary: Get top selling products
+      tags:
+      - Loyverse
+swagger: "2.0"
