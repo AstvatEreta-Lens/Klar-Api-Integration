@@ -7,7 +7,7 @@ import (
 
 func TestLoyverseClient(t *testing.T) {
 	l := logger.NewLogger()
-	client := NewLoyverseClient(l, "http://mock-loyverse")
+	client := NewLoyverseClient(l, "http://mock-loyverse", "dummy-key")
 
 	t.Run("GetDailySummary", func(t *testing.T) {
 		summary, err := client.GetDailySummary("store-1", "2023-10-27")

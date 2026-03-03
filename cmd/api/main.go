@@ -8,6 +8,7 @@ import (
 	"klar-api/internal/usecase"
 	"klar-api/pkg/logger"
 	"os"
+
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 	swaggerFiles "github.com/swaggo/files"
@@ -32,7 +33,7 @@ func main() {
 	_ = godotenv.Load()
 	l := logger.NewLogger()
 
-	// 1. Load Config (Base URLs)
+	// 1. Load Config (Base URLs & API Keys)
 	loyURL := os.Getenv("LOYVERSE_BASE_URL")
 	if loyURL == "" {
 		loyURL = "https://api.loyverse.com/v1.0"
@@ -42,9 +43,12 @@ func main() {
 		cupURL = "https://api.clickup.com/api/v2"
 	}
 
-	// 2. Initialize Repositories (External API Clients)
-	loyRepo := loyverse_api.NewLoyverseClient(l, loyURL)
-	cupRepo := clickup_api.NewClickUpClient(l, cupURL)
+	loyKey := os.Getenv("LOYVERSE_API_KEY")
+	cupKey := os.Getenv("CLICKUP_API_KEY")
+
+	// 2. Initialize Repositories with BaseURLs and API Keys
+	loyRepo := loyverse_api.NewLoyverseClient(l, loyURL, loyKey)
+	cupRepo := clickup_api.NewClickUpClient(l, cupURL, cupKey)
 
 	// 3. Initialize UseCases
 	loyUseCase := usecase.NewLoyverseUseCase(loyRepo)

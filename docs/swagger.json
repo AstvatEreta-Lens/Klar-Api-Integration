@@ -466,16 +466,150 @@
                 }
             }
         },
-        "klar-api_internal_domain.ClickUpTask": {
+        "klar-api_internal_domain.ClickUpRef": {
             "type": "object",
             "properties": {
-                "description": {
-                    "type": "string"
+                "access": {
+                    "type": "boolean"
+                },
+                "hidden": {
+                    "type": "boolean"
                 },
                 "id": {
                     "type": "string"
                 },
                 "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.ClickUpSpaceRef": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.ClickUpStatus": {
+            "type": "object",
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "orderindex": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.ClickUpTask": {
+            "type": "object",
+            "properties": {
+                "archived": {
+                    "type": "boolean"
+                },
+                "assignees": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.ClickUpUser"
+                    }
+                },
+                "creator": {
+                    "$ref": "#/definitions/klar-api_internal_domain.ClickUpUser"
+                },
+                "custom_id": {
+                    "type": "string"
+                },
+                "custom_item_id": {
+                    "type": "integer"
+                },
+                "date_closed": {
+                    "type": "string"
+                },
+                "date_created": {
+                    "type": "string"
+                },
+                "date_done": {
+                    "type": "string"
+                },
+                "date_updated": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "folder": {
+                    "$ref": "#/definitions/klar-api_internal_domain.ClickUpRef"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "list": {
+                    "$ref": "#/definitions/klar-api_internal_domain.ClickUpRef"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "orderindex": {
+                    "type": "string"
+                },
+                "permission_level": {
+                    "type": "string"
+                },
+                "project": {
+                    "$ref": "#/definitions/klar-api_internal_domain.ClickUpRef"
+                },
+                "space": {
+                    "$ref": "#/definitions/klar-api_internal_domain.ClickUpSpaceRef"
+                },
+                "status": {
+                    "$ref": "#/definitions/klar-api_internal_domain.ClickUpStatus"
+                },
+                "team_id": {
+                    "type": "string"
+                },
+                "text_content": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "watchers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.ClickUpUser"
+                    }
+                }
+            }
+        },
+        "klar-api_internal_domain.ClickUpUser": {
+            "type": "object",
+            "properties": {
+                "color": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "initials": {
+                    "type": "string"
+                },
+                "profilePicture": {
+                    "type": "string"
+                },
+                "username": {
                     "type": "string"
                 }
             }

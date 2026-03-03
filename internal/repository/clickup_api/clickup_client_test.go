@@ -8,7 +8,7 @@ import (
 
 func TestClickUpClient(t *testing.T) {
 	l := logger.NewLogger()
-	client := NewClickUpClient(l, "http://mock-clickup")
+	client := NewClickUpClient(l, "http://mock-clickup", "dummy-key")
 
 	t.Run("CreateTask", func(t *testing.T) {
 		task := domain.ClickUpTask{Name: "Test Task"}
