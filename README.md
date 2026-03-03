@@ -27,4 +27,4 @@
 2. Jalankan server: go run cmd/api/main.go
 3. Server akan berjalan di port 8080 (default) atau sesuai konfigurasi .env
 
-**_"‼️ Clone aja dulu ke local yaa, ini versi initial yang belum disesuain sama parameter yang ada di dokumentasi api masing-masing platform."_**
+
