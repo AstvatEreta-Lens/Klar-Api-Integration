@@ -27,8 +27,8 @@ import (
 // @license.name  Apache 2.0
 // @license.url   http://www.apache.org/licenses/LICENSE-2.0.html
 
-// @host      localhost:8080
-// @BasePath  /klar-api
+// @schemes     http https
+// @BasePath    /klar-api
 func main() {
 	_ = godotenv.Load()
 	l := logger.NewLogger()
@@ -60,6 +60,22 @@ func main() {
 	// 5. Setup Routes (Gin)
 	r := gin.Default()
 
+	// CORS Middleware
+	r.Use(func(c *gin.Context) {
+		c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
+		c.Writer.Header().Set("Access-Control-Allow-Credentials", "true")
+		c.Writer.Header().Set("Access-Control-Allow-Headers", "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With, ngrok-skip-browser-warning")
+		c.Writer.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS, GET, PUT, DELETE")
+		c.Writer.Header().Set("ngrok-skip-browser-warning", "true")
+
+		if c.Request.Method == "OPTIONS" {
+			c.AbortWithStatus(204)
+			return
+		}
+
+		c.Next()
+	})
+
 	// Base Group
 	base := r.Group("/klar-api")
 
@@ -77,12 +93,18 @@ func main() {
 			loy.GET("/employee-performance", h.GetEmployeePerformance)
 			loy.GET("/store/:store_id", h.GetStoreInfo)
 			loy.GET("/metrics", h.GetDateRangeMetrics)
+			loy.GET("/items", h.ListLoyverseItems)
+			loy.GET("/items/:item_id", h.GetLoyverseItem)
+			loy.GET("/receipts", h.ListLoyverseReceipts)
+			loy.GET("/receipts/:receipt_number", h.GetLoyverseReceipt)
+			loy.GET("/employees", h.ListLoyverseEmployees)
+			loy.GET("/employees/:employee_id", h.GetLoyverseEmployee)
 		}
 
 		// ClickUp Routes
 		cup := api.Group("/clickup")
 		{
-			cup.POST("/tasks", h.CreateClickUpTask)
+			cup.POST("/list/:list_id/task", h.CreateClickUpTask)
 			cup.GET("/tasks/:task_id", h.GetClickUpTaskDetails)
 			cup.PUT("/tasks/:task_id", h.UpdateClickUpTask)
 			cup.POST("/tasks/:task_id/comment", h.AddClickUpComment)

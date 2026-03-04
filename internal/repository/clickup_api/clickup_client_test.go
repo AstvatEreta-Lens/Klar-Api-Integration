@@ -11,7 +11,7 @@ func TestClickUpClient(t *testing.T) {
 	client := NewClickUpClient(l, "http://mock-clickup", "dummy-key")
 
 	t.Run("CreateTask", func(t *testing.T) {
-		task := domain.ClickUpTask{Name: "Test Task"}
+		task := domain.CreateClickUpTaskRequest{Name: "Test Task"}
 		result, err := client.CreateTask("list-1", task)
 		if err != nil {
 			t.Errorf("Expected no error, got %v", err)

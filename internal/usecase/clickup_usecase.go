@@ -5,8 +5,8 @@ import (
 )
 
 type ClickUpUseCase interface {
-	CreateTask(listID string, task domain.ClickUpTask) (*domain.ClickUpTask, error)
-	UpdateTask(taskID string, task domain.ClickUpTask) error
+	CreateTask(listID string, task domain.CreateClickUpTaskRequest) (*domain.ClickUpTask, error)
+	UpdateTask(taskID string, task domain.UpdateClickUpTaskRequest) error
 	GetTaskDetails(taskID string) (*domain.ClickUpTask, error)
 	AddComment(taskID string, comment string) error
 	AssignTask(taskID string, userID int) error
@@ -20,11 +20,11 @@ func NewClickUpUseCase(repo domain.ClickUpRepository) ClickUpUseCase {
 	return &clickUpUseCase{repo: repo}
 }
 
-func (u *clickUpUseCase) CreateTask(listID string, task domain.ClickUpTask) (*domain.ClickUpTask, error) {
+func (u *clickUpUseCase) CreateTask(listID string, task domain.CreateClickUpTaskRequest) (*domain.ClickUpTask, error) {
 	return u.repo.CreateTask(listID, task)
 }
 
-func (u *clickUpUseCase) UpdateTask(taskID string, task domain.ClickUpTask) error {
+func (u *clickUpUseCase) UpdateTask(taskID string, task domain.UpdateClickUpTaskRequest) error {
 	return u.repo.UpdateTask(taskID, task)
 }
 

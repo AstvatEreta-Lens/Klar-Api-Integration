@@ -1,17 +1,5 @@
 basePath: /klar-api
 definitions:
-  klar-api_internal_domain.ClickUpAssignRequest:
-    properties:
-      user_id:
-        example: 12345
-        type: integer
-    type: object
-  klar-api_internal_domain.ClickUpCommentRequest:
-    properties:
-      comment:
-        example: This is a comment
-        type: string
-    type: object
   klar-api_internal_domain.ClickUpRef:
     properties:
       access:
@@ -109,11 +97,22 @@ definitions:
       username:
         type: string
     type: object
+  klar-api_internal_domain.CreateClickUpTaskRequest:
+    properties:
+      description:
+        example: coba post api buat tugas
+        type: string
+      name:
+        example: buat tugas
+        type: string
+    type: object
   klar-api_internal_domain.DailySummary:
     properties:
       new_customers:
         type: integer
       revenue:
+        type: number
+      total_items_sold:
         type: number
       transactions:
         type: integer
@@ -122,19 +121,331 @@ definitions:
     properties:
       end_date:
         type: string
+      revenue:
+        type: number
       start_date:
         type: string
-      total_revenue:
-        type: number
-    type: object
-  klar-api_internal_domain.EmployeePerformance:
-    properties:
-      employee_name:
-        type: string
-      sales:
+      total_items_sold:
         type: number
       transactions:
         type: integer
+    type: object
+  klar-api_internal_domain.LoyverseComponent:
+    properties:
+      quantity:
+        type: number
+      variant_id:
+        type: string
+    type: object
+  klar-api_internal_domain.LoyverseDiscount:
+    properties:
+      id:
+        type: string
+      money_amount:
+        type: number
+      name:
+        type: string
+      percentage:
+        type: number
+      type:
+        type: string
+    type: object
+  klar-api_internal_domain.LoyverseEmployee:
+    properties:
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      is_owner:
+        type: boolean
+      name:
+        type: string
+      phone_number:
+        type: string
+      stores:
+        items:
+          type: string
+        type: array
+      updated_at:
+        type: string
+    type: object
+  klar-api_internal_domain.LoyverseItem:
+    properties:
+      category_id:
+        type: string
+      color:
+        type: string
+      components:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseComponent'
+        type: array
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      description:
+        type: string
+      form:
+        type: string
+      handle:
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      is_composite:
+        type: boolean
+      item_name:
+        type: string
+      modifiers_ids:
+        items:
+          type: string
+        type: array
+      option1_name:
+        type: string
+      option2_name:
+        type: string
+      option3_name:
+        type: string
+      primary_supplier_id:
+        type: string
+      reference_id:
+        type: string
+      sold_by_weight:
+        type: boolean
+      tax_ids:
+        items:
+          type: string
+        type: array
+      track_stock:
+        type: boolean
+      updated_at:
+        type: string
+      use_production:
+        type: boolean
+      variants:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseItemVariant'
+        type: array
+    type: object
+  klar-api_internal_domain.LoyverseItemVariant:
+    properties:
+      barcode:
+        type: string
+      cost:
+        type: number
+      created_at:
+        type: string
+      default_price:
+        type: number
+      default_pricing_type:
+        type: string
+      deleted_at:
+        type: string
+      item_id:
+        type: string
+      option1_value:
+        type: string
+      option2_value:
+        type: string
+      option3_value:
+        type: string
+      purchase_cost:
+        type: number
+      reference_variant_id:
+        type: string
+      sku:
+        type: string
+      stores:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseVariantStore'
+        type: array
+      updated_at:
+        type: string
+      variant_id:
+        type: string
+    type: object
+  klar-api_internal_domain.LoyverseLineItem:
+    properties:
+      cost:
+        type: number
+      cost_total:
+        type: number
+      gross_total_money:
+        type: number
+      id:
+        type: string
+      item_id:
+        type: string
+      item_name:
+        type: string
+      line_discounts:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseDiscount'
+        type: array
+      line_modifiers:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseModifier'
+        type: array
+      line_note:
+        type: string
+      line_taxes:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseTax'
+        type: array
+      price:
+        type: number
+      quantity:
+        type: number
+      sku:
+        type: string
+      total_discount:
+        type: number
+      total_money:
+        type: number
+      variant_id:
+        type: string
+      variant_name:
+        type: string
+    type: object
+  klar-api_internal_domain.LoyverseModifier:
+    properties:
+      id:
+        type: string
+      modifier_option_id:
+        type: string
+      money_amount:
+        type: number
+      name:
+        type: string
+      option:
+        type: string
+      price:
+        type: number
+    type: object
+  klar-api_internal_domain.LoyversePayment:
+    properties:
+      money_amount:
+        type: number
+      name:
+        type: string
+      paid_at:
+        type: string
+      payment_details:
+        $ref: '#/definitions/klar-api_internal_domain.LoyversePaymentDetails'
+      payment_type_id:
+        type: string
+      type:
+        type: string
+    type: object
+  klar-api_internal_domain.LoyversePaymentDetails:
+    properties:
+      authorization_code:
+        type: string
+      card_company:
+        type: string
+      card_number:
+        type: string
+      entry_method:
+        type: string
+      reference_id: {}
+    type: object
+  klar-api_internal_domain.LoyverseReceipt:
+    properties:
+      cancelled_at:
+        type: string
+      created_at:
+        type: string
+      customer_id:
+        type: string
+      dining_option:
+        type: string
+      employee_id:
+        type: string
+      line_items:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseLineItem'
+        type: array
+      note:
+        type: string
+      order:
+        type: string
+      payments:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyversePayment'
+        type: array
+      points_balance:
+        type: number
+      points_deducted:
+        type: number
+      points_earned:
+        type: number
+      pos_device_id:
+        type: string
+      receipt_date:
+        type: string
+      receipt_number:
+        type: string
+      receipt_type:
+        type: string
+      refund_for:
+        type: string
+      source:
+        type: string
+      store_id:
+        type: string
+      surcharge:
+        type: number
+      tip:
+        type: number
+      total_discount:
+        type: number
+      total_discounts:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseDiscount'
+        type: array
+      total_money:
+        type: number
+      total_tax:
+        type: number
+      total_taxes:
+        items:
+          $ref: '#/definitions/klar-api_internal_domain.LoyverseTax'
+        type: array
+      updated_at:
+        type: string
+    type: object
+  klar-api_internal_domain.LoyverseTax:
+    properties:
+      id:
+        type: string
+      money_amount:
+        type: number
+      name:
+        type: string
+      rate:
+        type: number
+      type:
+        type: string
+    type: object
+  klar-api_internal_domain.LoyverseVariantStore:
+    properties:
+      available_for_sale:
+        type: boolean
+      low_stock:
+        type: number
+      optimal_stock:
+        type: number
+      price:
+        type: number
+      pricing_type:
+        type: string
+      store_id:
+        type: string
     type: object
   klar-api_internal_domain.ProductMetric:
     properties:
@@ -145,12 +456,46 @@ definitions:
     type: object
   klar-api_internal_domain.StoreInfo:
     properties:
+      address:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      description:
+        type: string
       id:
         type: string
       name:
         type: string
+      phone_number:
+        type: string
+      postal_code:
+        type: string
+      state:
+        type: string
+      updated_at:
+        type: string
     type: object
-host: localhost:8080
+  klar-api_internal_domain.UpdateClickUpTaskRequest:
+    properties:
+      description:
+        example: update deskripsi tugas
+        type: string
+      due_date:
+        example: 1772583367492
+        type: integer
+      name:
+        example: update nama tugas
+        type: string
+      status:
+        example: to do
+        type: string
+    type: object
 info:
   contact:
     email: support@swagger.io
@@ -164,14 +509,14 @@ info:
   title: Klar API Integrator
   version: "1.0"
 paths:
-  /api/v1/clickup/tasks:
+  /api/v1/clickup/list/{list_id}/task:
     post:
       consumes:
       - application/json
       description: Insert a new task into a specific ClickUp list
       parameters:
       - description: List ID
-        in: query
+        in: path
         name: list_id
         required: true
         type: string
@@ -180,7 +525,7 @@ paths:
         name: task
         required: true
         schema:
-          $ref: '#/definitions/klar-api_internal_domain.ClickUpTask'
+          $ref: '#/definitions/klar-api_internal_domain.CreateClickUpTaskRequest'
       produces:
       - application/json
       responses:
@@ -215,7 +560,7 @@ paths:
     put:
       consumes:
       - application/json
-      description: Modify task details in ClickUp
+      description: Modify task details in ClickUp (name, description, status, due_date)
       parameters:
       - description: Task ID
         in: path
@@ -227,7 +572,7 @@ paths:
         name: task
         required: true
         schema:
-          $ref: '#/definitions/klar-api_internal_domain.ClickUpTask'
+          $ref: '#/definitions/klar-api_internal_domain.UpdateClickUpTaskRequest'
       produces:
       - application/json
       responses:
@@ -240,81 +585,48 @@ paths:
       summary: Update an existing ClickUp task
       tags:
       - ClickUp
-  /api/v1/clickup/tasks/{task_id}/assign:
-    post:
-      consumes:
-      - application/json
-      description: Set an assignee for a specific ClickUp task
-      parameters:
-      - description: Task ID
-        in: path
-        name: task_id
-        required: true
-        type: string
-      - description: Assignee payload
-        in: body
-        name: assignee
-        required: true
-        schema:
-          $ref: '#/definitions/klar-api_internal_domain.ClickUpAssignRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            additionalProperties:
-              type: string
-            type: object
-      summary: Assign user to ClickUp task
-      tags:
-      - ClickUp
-  /api/v1/clickup/tasks/{task_id}/comment:
-    post:
-      consumes:
-      - application/json
-      description: Post a new comment text to a specific task
-      parameters:
-      - description: Task ID
-        in: path
-        name: task_id
-        required: true
-        type: string
-      - description: Comment payload
-        in: body
-        name: comment
-        required: true
-        schema:
-          $ref: '#/definitions/klar-api_internal_domain.ClickUpCommentRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            additionalProperties:
-              type: string
-            type: object
-      summary: Add a comment to ClickUp task
-      tags:
-      - ClickUp
-  /api/v1/loyverse/employee-performance:
+  /api/v1/loyverse/employees:
     get:
       consumes:
       - application/json
-      description: Fetch sales and transaction counts per employee for a specific
-        store and date
+      description: Fetch a list of all employees from Loyverse
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      summary: List all employees
+      tags:
+      - Loyverse
+  /api/v1/loyverse/employees/{employee_id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch details of a single employee by its ID
       parameters:
-      - description: Store ID
-        in: query
-        name: store_id
+      - description: Employee ID
+        in: path
+        name: employee_id
         required: true
         type: string
-      - description: Date (YYYY-MM-DD)
-        in: query
-        name: date
-        required: true
-        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/klar-api_internal_domain.LoyverseEmployee'
+      summary: Get employee info
+      tags:
+      - Loyverse
+  /api/v1/loyverse/items:
+    get:
+      consumes:
+      - application/json
+      description: Fetch a list of all items from Loyverse
       produces:
       - application/json
       responses:
@@ -322,9 +634,30 @@ paths:
           description: OK
           schema:
             items:
-              $ref: '#/definitions/klar-api_internal_domain.EmployeePerformance'
+              $ref: '#/definitions/klar-api_internal_domain.LoyverseItem'
             type: array
-      summary: Get employee performance metrics
+      summary: List all items
+      tags:
+      - Loyverse
+  /api/v1/loyverse/items/{item_id}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch details of a single item by its ID
+      parameters:
+      - description: Item ID
+        in: path
+        name: item_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/klar-api_internal_domain.LoyverseItem'
+      summary: Get item info
       tags:
       - Loyverse
   /api/v1/loyverse/metrics:
@@ -356,6 +689,44 @@ paths:
           schema:
             $ref: '#/definitions/klar-api_internal_domain.DateRangeMetrics'
       summary: Get aggregated metrics for a date range
+      tags:
+      - Loyverse
+  /api/v1/loyverse/receipts:
+    get:
+      consumes:
+      - application/json
+      description: Fetch a list of all receipts from Loyverse
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/klar-api_internal_domain.LoyverseReceipt'
+            type: array
+      summary: List all receipts
+      tags:
+      - Loyverse
+  /api/v1/loyverse/receipts/{receipt_number}:
+    get:
+      consumes:
+      - application/json
+      description: Fetch details of a single receipt by its number
+      parameters:
+      - description: Receipt Number
+        in: path
+        name: receipt_number
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/klar-api_internal_domain.LoyverseReceipt'
+      summary: Get receipt info
       tags:
       - Loyverse
   /api/v1/loyverse/store/{store_id}:
@@ -450,4 +821,7 @@ paths:
       summary: Get top selling products
       tags:
       - Loyverse
+schemes:
+- http
+- https
 swagger: "2.0"

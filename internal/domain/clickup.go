@@ -54,6 +54,18 @@ type ClickUpSpaceRef struct {
 	ID string `json:"id"`
 }
 
+type CreateClickUpTaskRequest struct {
+	Name        string `json:"name" example:"buat tugas"`
+	Description string `json:"description" example:"coba post api buat tugas"`
+}
+
+type UpdateClickUpTaskRequest struct {
+	Name        string `json:"name,omitempty" example:"update nama tugas"`
+	Description string `json:"description,omitempty" example:"update deskripsi tugas"`
+	Status      string `json:"status,omitempty" example:"to do"`
+	DueDate     int64  `json:"due_date,omitempty" example:"1772583367492"`
+}
+
 type ClickUpCommentRequest struct {
 	Comment string `json:"comment" example:"This is a comment"`
 }
@@ -63,8 +75,8 @@ type ClickUpAssignRequest struct {
 }
 
 type ClickUpRepository interface {
-	CreateTask(listID string, task ClickUpTask) (*ClickUpTask, error)
-	UpdateTask(taskID string, task ClickUpTask) error
+	CreateTask(listID string, task CreateClickUpTaskRequest) (*ClickUpTask, error)
+	UpdateTask(taskID string, task UpdateClickUpTaskRequest) error
 	GetTaskDetails(taskID string) (*ClickUpTask, error)
 	AddComment(taskID string, comment string) error
 	AssignTask(taskID string, userID int) error

@@ -1,6 +1,7 @@
 package clickup_api
 
 import (
+	"fmt"
 	"klar-api/internal/domain"
 	"klar-api/pkg/logger"
 
@@ -24,7 +25,7 @@ func NewClickUpClient(logger *logger.Logger, baseURL, apiKey string) domain.Clic
 	}
 }
 
-func (c *clickUpClient) CreateTask(listID string, task domain.ClickUpTask) (*domain.ClickUpTask, error) {
+func (c *clickUpClient) CreateTask(listID string, task domain.CreateClickUpTaskRequest) (*domain.ClickUpTask, error) {
 	c.logger.Info("Creating task in list %s: %s", listID, task.Name)
 
 	var result domain.ClickUpTask
@@ -47,7 +48,7 @@ func (c *clickUpClient) CreateTask(listID string, task domain.ClickUpTask) (*dom
 	return &result, nil
 }
 
-func (c *clickUpClient) UpdateTask(taskID string, task domain.ClickUpTask) error {
+func (c *clickUpClient) UpdateTask(taskID string, task domain.UpdateClickUpTaskRequest) error {
 	c.logger.Info("Updating task %s", taskID)
 
 	resp, err := c.client.R().
@@ -61,7 +62,7 @@ func (c *clickUpClient) UpdateTask(taskID string, task domain.ClickUpTask) error
 
 	if resp.IsError() {
 		c.logger.Error("ClickUp API error: %s", resp.String())
-		return domain.ErrExternalAPI
+		return fmt.Errorf("%w: %s", domain.ErrExternalAPI, resp.String())
 	}
 
 	c.logger.Info("Successfully updated ClickUp task %s", taskID)

@@ -1,4 +1,8 @@
 {
+    "schemes": [
+        "http",
+        "https"
+    ],
     "swagger": "2.0",
     "info": {
         "description": "API Integrator for Loyverse and ClickUp data and task management.",
@@ -15,10 +19,9 @@
         },
         "version": "1.0"
     },
-    "host": "localhost:8080",
     "basePath": "/klar-api",
     "paths": {
-        "/api/v1/clickup/tasks": {
+        "/api/v1/clickup/list/{list_id}/task": {
             "post": {
                 "description": "Insert a new task into a specific ClickUp list",
                 "consumes": [
@@ -36,7 +39,7 @@
                         "type": "string",
                         "description": "List ID",
                         "name": "list_id",
-                        "in": "query",
+                        "in": "path",
                         "required": true
                     },
                     {
@@ -45,7 +48,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/klar-api_internal_domain.ClickUpTask"
+                            "$ref": "#/definitions/klar-api_internal_domain.CreateClickUpTaskRequest"
                         }
                     }
                 ],
@@ -91,7 +94,7 @@
                 }
             },
             "put": {
-                "description": "Modify task details in ClickUp",
+                "description": "Modify task details in ClickUp (name, description, status, due_date)",
                 "consumes": [
                     "application/json"
                 ],
@@ -116,7 +119,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/klar-api_internal_domain.ClickUpTask"
+                            "$ref": "#/definitions/klar-api_internal_domain.UpdateClickUpTaskRequest"
                         }
                     }
                 ],
@@ -133,97 +136,9 @@
                 }
             }
         },
-        "/api/v1/clickup/tasks/{task_id}/assign": {
-            "post": {
-                "description": "Set an assignee for a specific ClickUp task",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "ClickUp"
-                ],
-                "summary": "Assign user to ClickUp task",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Task ID",
-                        "name": "task_id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "description": "Assignee payload",
-                        "name": "assignee",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/klar-api_internal_domain.ClickUpAssignRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/api/v1/clickup/tasks/{task_id}/comment": {
-            "post": {
-                "description": "Post a new comment text to a specific task",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "ClickUp"
-                ],
-                "summary": "Add a comment to ClickUp task",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "description": "Task ID",
-                        "name": "task_id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "description": "Comment payload",
-                        "name": "comment",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/klar-api_internal_domain.ClickUpCommentRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "type": "object",
-                            "additionalProperties": {
-                                "type": "string"
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/api/v1/loyverse/employee-performance": {
+        "/api/v1/loyverse/employees": {
             "get": {
-                "description": "Fetch sales and transaction counts per employee for a specific store and date",
+                "description": "Fetch a list of all employees from Loyverse",
                 "consumes": [
                     "application/json"
                 ],
@@ -233,20 +148,37 @@
                 "tags": [
                     "Loyverse"
                 ],
-                "summary": "Get employee performance metrics",
+                "summary": "List all employees",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/loyverse/employees/{employee_id}": {
+            "get": {
+                "description": "Fetch details of a single employee by its ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Loyverse"
+                ],
+                "summary": "Get employee info",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "Store ID",
-                        "name": "store_id",
-                        "in": "query",
-                        "required": true
-                    },
-                    {
-                        "type": "string",
-                        "description": "Date (YYYY-MM-DD)",
-                        "name": "date",
-                        "in": "query",
+                        "description": "Employee ID",
+                        "name": "employee_id",
+                        "in": "path",
                         "required": true
                     }
                 ],
@@ -254,10 +186,65 @@
                     "200": {
                         "description": "OK",
                         "schema": {
+                            "$ref": "#/definitions/klar-api_internal_domain.LoyverseEmployee"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/loyverse/items": {
+            "get": {
+                "description": "Fetch a list of all items from Loyverse",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Loyverse"
+                ],
+                "summary": "List all items",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/klar-api_internal_domain.EmployeePerformance"
+                                "$ref": "#/definitions/klar-api_internal_domain.LoyverseItem"
                             }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/loyverse/items/{item_id}": {
+            "get": {
+                "description": "Fetch details of a single item by its ID",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Loyverse"
+                ],
+                "summary": "Get item info",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Item ID",
+                        "name": "item_id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/klar-api_internal_domain.LoyverseItem"
                         }
                     }
                 }
@@ -304,6 +291,64 @@
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/klar-api_internal_domain.DateRangeMetrics"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/loyverse/receipts": {
+            "get": {
+                "description": "Fetch a list of all receipts from Loyverse",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Loyverse"
+                ],
+                "summary": "List all receipts",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/klar-api_internal_domain.LoyverseReceipt"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/loyverse/receipts/{receipt_number}": {
+            "get": {
+                "description": "Fetch details of a single receipt by its number",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Loyverse"
+                ],
+                "summary": "Get receipt info",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Receipt Number",
+                        "name": "receipt_number",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/klar-api_internal_domain.LoyverseReceipt"
                         }
                     }
                 }
@@ -448,24 +493,6 @@
         }
     },
     "definitions": {
-        "klar-api_internal_domain.ClickUpAssignRequest": {
-            "type": "object",
-            "properties": {
-                "user_id": {
-                    "type": "integer",
-                    "example": 12345
-                }
-            }
-        },
-        "klar-api_internal_domain.ClickUpCommentRequest": {
-            "type": "object",
-            "properties": {
-                "comment": {
-                    "type": "string",
-                    "example": "This is a comment"
-                }
-            }
-        },
         "klar-api_internal_domain.ClickUpRef": {
             "type": "object",
             "properties": {
@@ -614,6 +641,19 @@
                 }
             }
         },
+        "klar-api_internal_domain.CreateClickUpTaskRequest": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "example": "coba post api buat tugas"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "buat tugas"
+                }
+            }
+        },
         "klar-api_internal_domain.DailySummary": {
             "type": "object",
             "properties": {
@@ -621,6 +661,9 @@
                     "type": "integer"
                 },
                 "revenue": {
+                    "type": "number"
+                },
+                "total_items_sold": {
                     "type": "number"
                 },
                 "transactions": {
@@ -634,25 +677,498 @@
                 "end_date": {
                     "type": "string"
                 },
+                "revenue": {
+                    "type": "number"
+                },
                 "start_date": {
                     "type": "string"
                 },
-                "total_revenue": {
-                    "type": "number"
-                }
-            }
-        },
-        "klar-api_internal_domain.EmployeePerformance": {
-            "type": "object",
-            "properties": {
-                "employee_name": {
-                    "type": "string"
-                },
-                "sales": {
+                "total_items_sold": {
                     "type": "number"
                 },
                 "transactions": {
                     "type": "integer"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseComponent": {
+            "type": "object",
+            "properties": {
+                "quantity": {
+                    "type": "number"
+                },
+                "variant_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseDiscount": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "money_amount": {
+                    "type": "number"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "percentage": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseEmployee": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "deleted_at": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "is_owner": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                },
+                "stores": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseItem": {
+            "type": "object",
+            "properties": {
+                "category_id": {
+                    "type": "string"
+                },
+                "color": {
+                    "type": "string"
+                },
+                "components": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseComponent"
+                    }
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "deleted_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "form": {
+                    "type": "string"
+                },
+                "handle": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "image_url": {
+                    "type": "string"
+                },
+                "is_composite": {
+                    "type": "boolean"
+                },
+                "item_name": {
+                    "type": "string"
+                },
+                "modifiers_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "option1_name": {
+                    "type": "string"
+                },
+                "option2_name": {
+                    "type": "string"
+                },
+                "option3_name": {
+                    "type": "string"
+                },
+                "primary_supplier_id": {
+                    "type": "string"
+                },
+                "reference_id": {
+                    "type": "string"
+                },
+                "sold_by_weight": {
+                    "type": "boolean"
+                },
+                "tax_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "track_stock": {
+                    "type": "boolean"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "use_production": {
+                    "type": "boolean"
+                },
+                "variants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseItemVariant"
+                    }
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseItemVariant": {
+            "type": "object",
+            "properties": {
+                "barcode": {
+                    "type": "string"
+                },
+                "cost": {
+                    "type": "number"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "default_price": {
+                    "type": "number"
+                },
+                "default_pricing_type": {
+                    "type": "string"
+                },
+                "deleted_at": {
+                    "type": "string"
+                },
+                "item_id": {
+                    "type": "string"
+                },
+                "option1_value": {
+                    "type": "string"
+                },
+                "option2_value": {
+                    "type": "string"
+                },
+                "option3_value": {
+                    "type": "string"
+                },
+                "purchase_cost": {
+                    "type": "number"
+                },
+                "reference_variant_id": {
+                    "type": "string"
+                },
+                "sku": {
+                    "type": "string"
+                },
+                "stores": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseVariantStore"
+                    }
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "variant_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseLineItem": {
+            "type": "object",
+            "properties": {
+                "cost": {
+                    "type": "number"
+                },
+                "cost_total": {
+                    "type": "number"
+                },
+                "gross_total_money": {
+                    "type": "number"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "item_id": {
+                    "type": "string"
+                },
+                "item_name": {
+                    "type": "string"
+                },
+                "line_discounts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseDiscount"
+                    }
+                },
+                "line_modifiers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseModifier"
+                    }
+                },
+                "line_note": {
+                    "type": "string"
+                },
+                "line_taxes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseTax"
+                    }
+                },
+                "price": {
+                    "type": "number"
+                },
+                "quantity": {
+                    "type": "number"
+                },
+                "sku": {
+                    "type": "string"
+                },
+                "total_discount": {
+                    "type": "number"
+                },
+                "total_money": {
+                    "type": "number"
+                },
+                "variant_id": {
+                    "type": "string"
+                },
+                "variant_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseModifier": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "modifier_option_id": {
+                    "type": "string"
+                },
+                "money_amount": {
+                    "type": "number"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "option": {
+                    "type": "string"
+                },
+                "price": {
+                    "type": "number"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyversePayment": {
+            "type": "object",
+            "properties": {
+                "money_amount": {
+                    "type": "number"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "paid_at": {
+                    "type": "string"
+                },
+                "payment_details": {
+                    "$ref": "#/definitions/klar-api_internal_domain.LoyversePaymentDetails"
+                },
+                "payment_type_id": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyversePaymentDetails": {
+            "type": "object",
+            "properties": {
+                "authorization_code": {
+                    "type": "string"
+                },
+                "card_company": {
+                    "type": "string"
+                },
+                "card_number": {
+                    "type": "string"
+                },
+                "entry_method": {
+                    "type": "string"
+                },
+                "reference_id": {}
+            }
+        },
+        "klar-api_internal_domain.LoyverseReceipt": {
+            "type": "object",
+            "properties": {
+                "cancelled_at": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "customer_id": {
+                    "type": "string"
+                },
+                "dining_option": {
+                    "type": "string"
+                },
+                "employee_id": {
+                    "type": "string"
+                },
+                "line_items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseLineItem"
+                    }
+                },
+                "note": {
+                    "type": "string"
+                },
+                "order": {
+                    "type": "string"
+                },
+                "payments": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyversePayment"
+                    }
+                },
+                "points_balance": {
+                    "type": "number"
+                },
+                "points_deducted": {
+                    "type": "number"
+                },
+                "points_earned": {
+                    "type": "number"
+                },
+                "pos_device_id": {
+                    "type": "string"
+                },
+                "receipt_date": {
+                    "type": "string"
+                },
+                "receipt_number": {
+                    "type": "string"
+                },
+                "receipt_type": {
+                    "type": "string"
+                },
+                "refund_for": {
+                    "type": "string"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "store_id": {
+                    "type": "string"
+                },
+                "surcharge": {
+                    "type": "number"
+                },
+                "tip": {
+                    "type": "number"
+                },
+                "total_discount": {
+                    "type": "number"
+                },
+                "total_discounts": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseDiscount"
+                    }
+                },
+                "total_money": {
+                    "type": "number"
+                },
+                "total_tax": {
+                    "type": "number"
+                },
+                "total_taxes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/klar-api_internal_domain.LoyverseTax"
+                    }
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseTax": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "money_amount": {
+                    "type": "number"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "rate": {
+                    "type": "number"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.LoyverseVariantStore": {
+            "type": "object",
+            "properties": {
+                "available_for_sale": {
+                    "type": "boolean"
+                },
+                "low_stock": {
+                    "type": "number"
+                },
+                "optimal_stock": {
+                    "type": "number"
+                },
+                "price": {
+                    "type": "number"
+                },
+                "pricing_type": {
+                    "type": "string"
+                },
+                "store_id": {
+                    "type": "string"
                 }
             }
         },
@@ -670,11 +1186,62 @@
         "klar-api_internal_domain.StoreInfo": {
             "type": "object",
             "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "country": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "deleted_at": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
                 "id": {
                     "type": "string"
                 },
                 "name": {
                     "type": "string"
+                },
+                "phone_number": {
+                    "type": "string"
+                },
+                "postal_code": {
+                    "type": "string"
+                },
+                "state": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "klar-api_internal_domain.UpdateClickUpTaskRequest": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "example": "update deskripsi tugas"
+                },
+                "due_date": {
+                    "type": "integer",
+                    "example": 1772583367492
+                },
+                "name": {
+                    "type": "string",
+                    "example": "update nama tugas"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "to do"
                 }
             }
         }
